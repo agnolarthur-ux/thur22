@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPremium | Compra e Venda</title>
+    <style>
+        /* --- VARIÁVEIS DE CORES (MODO CLARO/ESCURO) --- */
+        :root {
+            --bg-body: #ffffff;
+            --bg-card: #f8f9fa;
+            --text-main: #1a1a1a;
+            --text-muted: #666666;
+            --accent: #2563eb;
+            --border: #e5e7eb;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --border: #334155;
+        }
+
+        /* --- ESTILOS GERAIS --- */
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            transition: all 0.3s ease;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg-body);
+            z-index: 100;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+
+        .controls { display: flex; gap: 1rem; }
+
+        select, .btn-theme {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 4rem 5%;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        /* --- GRID DE CARROS --- */
+        .container { padding: 3rem 5%; }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .car-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease;
+        }
+
+        .car-card:hover { transform: translateY(-8px); }
+
+        .car-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .car-info { padding: 1.5rem; }
+
+        .car-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 0.5rem 0;
+        }
+
+        .btn-details {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-details:hover { opacity: 0.9; }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AUTOPREMIUM</div>
+        <div class="controls">
+            <select id="lang-select">
+                <option value="pt">Português 🇧🇷</option>
+                <option value="es">Español 🇪🇸</option>
+            </select>
+            <button id="theme-toggle" class="btn-theme">🌓</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 id="hero-title">Sua próxima jornada começa aqui</h1>
+        <p id="hero-sub">Carros premium com as melhores taxas do mercado.</p>
+    </section>
+
+    <div class="container">
+        <div class="car-grid">
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=500&q=80" class="car-img" alt="Car">
+                <div class="car-info">
+                    <h3>Esportivo V8 Turbo</h3>
+                    <p class="car-price">R$ 285.000</p>
+                    <button class="btn-details lang-btn">Ver Detalhes</button>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=500&q=80" class="car-img" alt="Car">
+                <div class="car-info">
+                    <h3>SUV Executive 2024</h3>
+                    <p class="car-price">R$ 198.000</p>
+                    <button class="btn-details lang-btn">Ver Detalhes</button>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf048?auto=format&fit=crop&w=500&q=80" class="car-img" alt="Car">
+                <div class="car-info">
+                    <h3>Hatch Electric City</h3>
+                    <p class="car-price">R$ 145.000</p>
+                    <button class="btn-details lang-btn">Ver Detalhes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p id="footer-text">© 2024 AutoPremium - Excelência automotiva.</p>
+    </footer>
+
+    <script>
+        // --- DICIONÁRIO DE TRADUÇÃO ---
+        const texts = {
+            pt: {
+                heroTitle: "Sua próxima jornada começa aqui",
+                heroSub: "Carros premium com as melhores taxas do mercado.",
+                btn: "Ver Detalhes",
+                footer: "© 2024 AutoPremium - Excelência automotiva."
+            },
+            es: {
+                heroTitle: "Tu próximo viaje comienza aquí",
+                heroSub: "Coches premium con las mejores tarifas del mercado.",
+                btn: "Ver Detalles",
+                footer: "© 2024 AutoPremium - Excelencia automotriz."
+            }
+        };
+
+        const themeBtn = document.getElementById('theme-toggle');
+        const langSelect = document.getElementById('lang-select');
+
+        // --- LÓGICA DE TEMA (CLARO/ESCURO) ---
+        themeBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        });
+
+        // --- LÓGICA DE TRADUÇÃO ---
+        langSelect.addEventListener('change', (e) => {
+            applyLanguage(e.target.value);
+        });
+
+        function applyLanguage(lang) {
+            document.getElementById('hero-title').innerText = texts[lang].heroTitle;
+            document.getElementById('hero-sub').innerText = texts[lang].heroSub;
+            document.getElementById('footer-text').innerText = texts[lang].footer;
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.innerText = texts[lang].btn;
+            });
+            localStorage.setItem('lang', lang);
+        }
+
+        // --- CARREGAR PREFERÊNCIAS AO ENTRAR ---
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedLang = localStorage.getItem('lang') || 'pt';
+
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            langSelect.value = savedLang;
+            applyLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>
